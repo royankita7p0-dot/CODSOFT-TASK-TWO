@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    /* Reset & Global */
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    body { background: #f5f6fa; color: #2f3640; line-height: 1.6; scroll-behavior: smooth; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* Navbar */
+    header {
+      background: #2f3640;
+      color: #fff;
+      padding: 15px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+    }
+    header h1 { font-size: 24px; }
+    nav ul { display: flex; gap: 20px; }
+    nav ul li a { color: #fff; font-weight: 600; transition: 0.3s; }
+    nav ul li a:hover { color: #00a8ff; }
+    .menu-toggle { display: none; font-size: 24px; cursor: pointer; }
+
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+                  url('https://picsum.photos/1600/900') no-repeat center/cover;
+      text-align: center;
+      color: #fff;
+      padding: 20px;
+    }
+    .hero h2 { font-size: 48px; margin-bottom: 20px; }
+    .hero p { font-size: 20px; margin-bottom: 30px; }
+    .btn { padding: 12px 30px; background: #00a8ff; color: #fff; border-radius: 30px; transition: 0.3s; }
+    .btn:hover { background: #0097e6; }
+
+    /* Sections */
+    section { padding: 80px 50px; }
+    section h2 { font-size: 32px; margin-bottom: 40px; text-align: center; }
+
+    .about p, .contact form { max-width: 700px; margin: auto; text-align: center; }
+
+    /* Projects */
+    .projects { background: #f1f2f6; }
+    .project-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+    .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.1); transition: transform 0.3s; }
+    .card img { width: 100%; height: 180px; object-fit: cover; }
+    .card h3 { padding: 15px; text-align: center; }
+    .card:hover { transform: translateY(-10px); }
+
+    /* Contact Form */
+    .contact form { display: flex; flex-direction: column; gap: 15px; }
+    .contact input, .contact textarea { padding: 10px; border-radius: 8px; border: 1px solid #ccc; }
+    .contact button { padding: 12px; border: none; border-radius: 30px; background: #00a8ff; color: #fff; cursor: pointer; transition: 0.3s; }
+    .contact button:hover { background: #0097e6; }
+
+    /* Footer */
+    footer { background: #2f3640; color: #fff; text-align: center; padding: 30px 20px; }
+
+    /* Responsive */
+    @media(max-width:768px){
+      nav ul { display: none; flex-direction: column; background: #2f3640; position: absolute; top: 60px; right: 0; width: 200px; padding: 20px; border-radius: 8px; }
+      nav ul.active { display: flex; }
+      .menu-toggle { display: block; color: #fff; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <h1>My Portfolio</h1>
+    <div class="menu-toggle" id="menu-toggle">&#9776;</div>
+    <nav>
+      <ul id="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <h2>Welcome to My Portfolio</h2>
+    <p>I’m a Web Developer passionate about modern, responsive websites.</p>
+    <a href="#projects" class="btn">See My Work</a>
+  </section>
+
+  <!-- About -->
+  <section class="about" id="about">
+    <h2>About Me</h2>
+    <p>
+      Hello! I’m a creative web developer who enjoys building fast, responsive, and visually appealing websites.
+      I specialize in front-end development, modern design, and user-friendly experiences.
+    </p>
+  </section>
+
+  <!-- Projects -->
+  <section class="projects" id="projects">
+    <h2>My Projects</h2>
+    <div class="project-cards">
+      <div class="card">
+        <img src="https://picsum.photos/400/300?1" alt="Project 1">
+        <h3>Project One</h3>
+      </div>
+      <div class="card">
+        <img src="https://picsum.photos/400/300?2" alt="Project 2">
+        <h3>Project Two</h3>
+      </div>
+      <div class="card">
+        <img src="https://picsum.photos/400/300?3" alt="Project 3">
+        <h3>Project Three</h3>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <h2>Contact Me</h2>
+    <form>
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea rows="5" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>📧 royankita7p0@gmail.com | 📞 +91 7318652536</p>
+    <p>&copy; 2025 My Portfolio | All Rights Reserved</p>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    const menuToggle = document.getElementById('menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    // Optional: smooth scroll for anchor links (already works via CSS scroll-behavior)
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        target.scrollIntoView({ behavior: 'smooth' });
+        if(navLinks.classList.contains('active')) navLinks.classList.remove('active');
+      });
+    });
+  </script>
+
+</body>
+</html>
